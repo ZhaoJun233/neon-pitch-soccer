@@ -408,16 +408,16 @@
     var targetX = goalLineX;
     var targetY = p.cy;
 
-    if (threatShot && ball.ownerId === null) {
+    if (threatShot && ball.ownerId === null && Math.abs(ball.x - goalLineX) < 340) {
       var tCross = (goalLineX - ball.x) / ball.vx;
-      if (tCross > 0 && tCross < 1.15) {
+      if (tCross > 0 && tCross < 0.95) {
         var predY = ball.y + ball.vy * tCross;
-        targetY = clamp(predY, p.goalTop + 14, p.goalBottom - 14);
-        if (Math.abs(targetY - gk.y) > 22 && tCross < 0.55) {
-          gk.diveTimer = 0.24;
+        targetY = clamp(predY, p.goalTop + 20, p.goalBottom - 20);
+        if (Math.abs(targetY - gk.y) > 26 && tCross < 0.45) {
+          gk.diveTimer = 0.22;
         }
       } else {
-        targetY = clamp(p.cy + (ball.y - p.cy) * 0.55, p.goalTop + 16, p.goalBottom - 16);
+        targetY = clamp(p.cy + (ball.y - p.cy) * 0.48, p.goalTop + 20, p.goalBottom - 20);
       }
     } else {
       // Rush out for loose balls inside the 6-yard box
@@ -710,9 +710,9 @@
       var dist = Math.hypot(pl.x - ball.x, pl.y - ball.y);
 
       if (pl.isGK) {
-        var reach = pl.diveTimer > 0 ? phys.controlDist + 13 : phys.controlDist + 6;
-        // High chips can clear a goalkeeper if z > 24
-        if (dist < reach && ball.z < 25) {
+        var reach = pl.diveTimer > 0 ? phys.controlDist + 6 : phys.controlDist + 2;
+        // High chips can clear a goalkeeper if z > 20
+        if (dist < reach && ball.z < 21) {
           if (ballSpeed > 520 && ball.z > 14) {
             // Parried deflection!
             var deflectX = pl.team === 'home' ? 1 : -1;
@@ -806,7 +806,7 @@
       for (var m = 0; m < state.players.length; m++) {
         var hm = state.players[m];
         if (hm.team !== 'home' || hm.isGK) continue;
-        if (Math.hypot(hm.x - click.x, hm.y - click.y) <= 28) {
+        if (Math.hypot(hm.x - click.x, hm.y - click.y) <= 34) {
           clickedMate = hm;
           break;
         }
