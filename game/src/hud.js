@@ -242,8 +242,8 @@
     var pulse = 0.72 + 0.28 * Math.sin(time * 4.5);
 
     ctx.save();
-    roundRect(ctx, p.cx - 172, p.y + 20, 344, 34, 17);
-    ctx.fillStyle = 'rgba(7, 17, 28, 0.82)';
+    roundRect(ctx, p.cx - 210, p.y + 20, 420, 34, 17);
+    ctx.fillStyle = 'rgba(7, 17, 28, 0.84)';
     ctx.fill();
     ctx.strokeStyle = 'rgba(255, 217, 94, ' + (0.45 * pulse).toFixed(2) + ')';
     ctx.lineWidth = 1.4;
@@ -448,12 +448,12 @@
   }
 
   function renderHud(ctx, state, time) {
-    renderScoreboard(ctx, state);
-    renderBottomBar(ctx, state);
     renderKickoffPrompt(ctx, state, time);
     renderGoalBanner(ctx, state, time);
     renderPauseOverlay(ctx, state);
     renderFullTimeOverlay(ctx, state);
+    renderScoreboard(ctx, state);
+    renderBottomBar(ctx, state);
   }
 
   NP.renderEffects = renderEffects;

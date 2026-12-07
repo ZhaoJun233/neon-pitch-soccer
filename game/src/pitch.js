@@ -351,13 +351,13 @@
     ctx.save();
     for (var i = 0; i < towers.length; i++) {
       var t = towers[i];
-      var grad = ctx.createRadialGradient(t.x, t.y, 4, t.tx, t.ty, 270);
-      grad.addColorStop(0, 'rgba(255, 232, 162, ' + Math.min(0.32, 0.16 * boost).toFixed(2) + ')');
-      grad.addColorStop(0.5, 'rgba(255, 224, 140, ' + Math.min(0.14, 0.06 * boost).toFixed(2) + ')');
+      var grad = ctx.createRadialGradient(t.x, t.y, 8, t.x, t.y, 320);
+      grad.addColorStop(0, 'rgba(255, 236, 170, ' + Math.min(0.32, 0.20 * boost).toFixed(2) + ')');
+      grad.addColorStop(0.42, 'rgba(255, 224, 140, ' + Math.min(0.14, 0.08 * boost).toFixed(2) + ')');
       grad.addColorStop(1, 'rgba(255, 224, 140, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(t.x, t.y, 290, 0, Math.PI * 2);
+      ctx.arc(t.x, t.y, 320, 0, Math.PI * 2);
       ctx.fill();
 
       // Tower housing & warm bulb
